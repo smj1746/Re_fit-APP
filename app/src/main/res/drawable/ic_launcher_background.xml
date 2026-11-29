@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+<<<<<<< HEAD
+=======
+    xmlns:aapt="http://schemas.android.com/aapt"
+>>>>>>> origin/mywork
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+<<<<<<< HEAD
     <path
         android:fillColor="#3DDC84"
         android:pathData="M0,0h108v108h-108z" />
@@ -167,4 +172,17 @@
         android:pathData="M79,19L79,89"
         android:strokeWidth="0.8"
         android:strokeColor="#33FFFFFF" />
+=======
+    <!-- RE:FIT 그라디언트 배경 (초록->파랑) -->
+    <path
+        android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startColor="#4CAF50"
+                android:endColor="#2196F3"
+                android:type="linear"
+                android:angle="135" />
+        </aapt:attr>
+    </path>
+>>>>>>> origin/mywork
 </vector>

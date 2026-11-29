@@ -84,4 +84,8 @@ lint/tmp/
 lint-results.xml
 
 # Android Profiling
+<<<<<<< HEAD
 *.hprof
+=======
+*.hprofnul
+>>>>>>> origin/mywork
