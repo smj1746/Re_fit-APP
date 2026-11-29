@@ -13,6 +13,53 @@
 
 ---
 
+## 🚀 0. 실행 방법 (Quick Start)
+
+### 🧰 실행 도구
+| 도구 | 용도 |
+|------|------|
+| **Android Studio** | 프로젝트 열기, 빌드, 실행 (내장 JDK 포함) |
+| **Gradle Wrapper** (`gradlew.bat`, Gradle 8.11.1) | 명령어로 APK 빌드 |
+| **Android Emulator** (Pixel 8, API 34 권장) 또는 실제 기기 | 앱 실행 환경 |
+| **adb** (Android SDK Platform-Tools) | APK 설치 및 앱 실행 |
+
+### ▶️ 방법 1. Android Studio로 실행
+1. 저장소를 클론한 뒤 Android Studio에서 `Open` 으로 프로젝트 폴더를 엽니다.
+2. Gradle Sync가 끝날 때까지 기다립니다.
+3. `Device Manager` 에서 Pixel 8 에뮬레이터를 실행합니다. (실제 기기는 USB 디버깅 활성화 후 연결)
+4. 상단의 **Run 'app'** 버튼(▶, `Shift + F10`)을 누릅니다.
+
+### 💻 방법 2. CMD 명령어로 실행 (Windows)
+```cmd
+:: 1) 저장소 클론
+git clone https://github.com/smj1746/Re_fit-APP.git
+cd Re_fit-APP
+
+:: 2) JDK 경로 지정 (Android Studio 내장 JDK, 버전에 따라 jbr 또는 jre)
+set JAVA_HOME=C:\Program Files\Android\Android Studio\jbr
+
+:: 3) Debug APK 빌드
+gradlew.bat clean assembleDebug
+
+:: 4) 에뮬레이터 실행 (노트북 웹캠을 에뮬레이터 카메라로 연결)
+"%LOCALAPPDATA%\Android\Sdk\emulator\emulator.exe" -avd Pixel_8 -camera-back webcam0 -camera-front webcam0
+
+:: 5) (새 CMD 창에서) 기기 연결 확인
+adb devices
+
+:: 6) APK 설치 후 앱 실행
+adb install -r app\build\outputs\apk\debug\app-debug.apk
+adb shell am start -n com.example.myapplication/.MainActivity
+```
+
+> 💡 **Tip**
+> - 3)과 6)의 설치 단계는 `gradlew.bat installDebug` 한 줄로 대체할 수 있습니다. (기기/에뮬레이터가 켜져 있어야 함)
+> - `adb` 를 찾을 수 없다면 `%LOCALAPPDATA%\Android\Sdk\platform-tools` 를 PATH에 추가하세요.
+> - AVD 이름이 다르면 `emulator -list-avds` 로 확인 후 `-avd` 값을 바꿔주세요.
+> - 카메라/로그 확인 등 자세한 테스트 방법은 [CAMERA_TEST_GUIDE.md](CAMERA_TEST_GUIDE.md)를 참고하세요.
+
+---
+
 ## 📱 1. 프로젝트 배경 및 소개
 
 ### 🎯 개발 배경
